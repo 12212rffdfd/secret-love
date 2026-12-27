@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080d">
+  <title>Secret Love</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow: hidden;
+      display: grid; place-items: center;
+      color: #fff; font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 50% 40%, #24101f 0, #100b16 42%, #050509 100%);
+    }
+    .screen {
+      width: min(92vw, 680px); min-height: 90vh;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 28px 16px;
+      position: relative; z-index: 1;
+    }
+    .glow {
+      position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: #ff2d75; filter: blur(100px); opacity: .18; z-index: -1;
+    }
+    h1 { font-size: clamp(28px, 7vw, 48px); margin: 0 0 14px; }
+    p { color: #d7cbd4; font-size: 17px; line-height: 1.5; margin: 0 0 28px; }
+    button {
+      border: 0; border-radius: 999px; padding: 16px 28px;
+      color: white; font-size: 15px; font-weight: 700; letter-spacing: .08em;
+      background: linear-gradient(135deg, #ff3d83, #b51eff);
+      box-shadow: 0 8px 35px #ff2d7555; cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+    button:active { transform: scale(.96); }
+    button:hover { filter: brightness(1.12); }
+    #reveal { display: none; width: 100%; }
+    .heart-wrap { position: relative; width: min(88vw, 390px); height: 330px; margin: 0 auto 18px; }
+    .heart {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      color: #ff4d91; font-size: 180px; line-height: 1;
+      text-shadow: 0 0 25px #ff2d75, 0 0 70px #ff2d7580;
+      animation: pulse 1.35s ease-in-out infinite;
+    }
+    .words {
+      position: absolute; inset: 0; display: flex; flex-wrap: wrap;
+      align-content: center; justify-content: center; gap: 7px;
+      padding: 36px 22px; overflow: hidden;
+    }
+    .words span {
+      color: #fff0f6; font-size: clamp(11px, 2.8vw, 15px);
+      text-shadow: 0 0 9px #ff4d91; opacity: .95;
+      animation: float 3s ease-in-out infinite alternate;
+    }
+    .words span:nth-child(2n) { animation-delay: .6s; color: #ffc2d9; }
+    .note { font-size: 18px; color: #ffe3ed; margin-top: 10px; }
+    .tiny { font-size: 12px; color: #8e7c89; margin-top: 26px; }
+    .spark {
+      position: fixed; bottom: -20px; color: #ff77a9; pointer-events: none;
+      animation: rise linear forwards; opacity: .8;
+    }
+    @keyframes pulse { 50% { transform: scale(1.08); } }
+    @keyframes float { to { transform: translateY(-7px); } }
+    @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+    @media (max-width: 420px) { .heart-wrap { height: 290px; } .heart { font-size: 155px; } }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="glow"></div>
+    <section id="intro">
+      <h1>У меня для тебя кое-что есть</h1>
+      <p>Нажми на кнопку. Это маленький сюрприз для тебя ✨</p>
+      <button id="openBtn">ОТКРЫТЬ СЕКРЕТ</button>
+    </section>
+
+    <section id="reveal">
+      <div class="heart-wrap">
+        <div class="heart">♥</div>
+        <div class="words" id="words"></div>
+      </div>
+      <h1>Ты — особенный человек</h1>
+      <p class="note">Пусть этот день подарит тебе побольше поводов улыбаться 💗</p>
+      <button id="againBtn">ПОСМОТРЕТЬ ЕЩЁ РАЗ</button>
+    </section>
+    <div class="tiny">сделано с теплом · Secret Love</div>
+  </main>
+
+  <script>
+    const phrases = [
+      "I love you", "Я тебя ценю", "Te quiero", "Je t’aime",
+      "愛してる", "Ich liebe dich", "Ti amo", "Люблю",
+      "사랑해", "Eu te amo", "Я рядом", "You are amazing",
+      "❤️", "Ты важен", "Mon amour", "Seni seviyorum"
+    ];
+    const words = document.getElementById("words");
+    phrases.concat(phrases, phrases).forEach((phrase, i) => {
+      const span = document.createElement("span");
+      span.textContent = phrase;
+      span.style.animationDelay = `${(i % 7) * .17}s`;
+      words.appendChild(span);
+    });
+
+    const intro = document.getElementById("intro");
+    const reveal = document.getElementById("reveal");
+    function showSurprise() {
+      intro.style.display = "none";
+      reveal.style.display = "block";
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const item = document.createElement("div");
+          item.className = "spark";
+          item.textContent = Math.random() > .5 ? "♥" : "✦";
+          item.style.left = `${Math.random() * 100}vw`;
+          item.style.fontSize = `${12 + Math.random() * 20}px`;
+          item.style.animationDuration = `${4 + Math.random() * 4}s`;
+          document.body.appendChild(item);
+          setTimeout(() => item.remove(), 8500);
+        }, i * 110);
+      }
+    }
+    document.getElementById("openBtn").addEventListener("click", showSurprise);
+    document.getElementById("againBtn").addEventListener("click", () => {
+      reveal.style.display = "none";
+      intro.style.display = "block";
+    });
+  </script>
+</body>
+</html>
